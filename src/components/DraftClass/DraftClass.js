@@ -14,6 +14,7 @@ import class2033 from './2033_basic.json';
 import class2034 from './2034_basic.json';
 import class2035 from './2035_basic.json';
 import class2036 from './2036_basic.json';
+import class2037 from './2037_basic.json';
 import ReactTable from 'react-table';
 import "react-table/react-table.css";
 import { CSVLink, CSVDownload } from "react-csv"
@@ -99,6 +100,7 @@ class DraftClass extends React.Component{
     else if (year === '2034') collectionRef = 'combine2034';
     else if (year === '2035') collectionRef = 'combine2035';
     else if (year === '2036') collectionRef = 'combine2036';
+    else if (year === '2037') collectionRef = 'combine2037';
     // grab all scouts for this franchise
     db.collection(collectionRef)
     .get()
@@ -291,6 +293,15 @@ class DraftClass extends React.Component{
                 data={class2036}
                 columns={columns}
                 defaultPageSize = {class2036.length}
+              />
+      );
+    }
+    else if (this.state.year === 2037) {
+      draftTable = (
+      <ReactTable
+                data={class2037}
+                columns={columns}
+                defaultPageSize = {class2037.length}
               />
       );
     }

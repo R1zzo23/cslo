@@ -15,6 +15,7 @@ import class33 from '../DraftClass/2033_basic.json'
 import class34 from '../DraftClass/2034_basic.json'
 import class35 from '../DraftClass/2035_basic.json'
 import class36 from '../DraftClass/2036_basic.json'
+import class37 from '../DraftClass/2037_basic.json'
 import PieChart from 'react-minimal-pie-chart';
 
 const ProspectPage = ({firebase}) => (
@@ -115,6 +116,10 @@ class ProspectCard extends React.Component {
     else if (year === 2036){
       let i = class36.findIndex((prospect) => ((prospect.LastName + prospect.FirstName).toLowerCase().replace(/[, ']+/g, "").trim()) === fullNameLowerCase);
       prospect = class36[i];
+    }
+    else if (year === 2037){
+      let i = class37.findIndex((prospect) => ((prospect.LastName + prospect.FirstName).toLowerCase().replace(/[, ']+/g, "").trim()) === fullNameLowerCase);
+      prospect = class37[i];
     }
     let ballActionsData = [];
     let floorAreasData = [];
